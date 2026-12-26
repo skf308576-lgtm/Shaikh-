@@ -1,0 +1,6 @@
+{
+  "name": "AI STUDIO 13 PRO",
+  "description": "Professional AI video generator and YouTube automation studio with Google Sign-In, separate YouTube connection, AI video and thumbnail generation, SEO metadata builder, final preview, and YouTube upload workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

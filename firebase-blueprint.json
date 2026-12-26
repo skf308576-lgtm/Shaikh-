@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user account and YouTube channel metadata (no OAuth tokens stored).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Google account display name." },
+        "email": { "type": "string", "description": "Google account email (owner-isolated)." },
+        "photoUrl": { "type": "string", "description": "Google profile photo URL." },
+        "youtubeConnected": { "type": "boolean", "description": "Whether a YouTube channel was linked." },
+        "youtubeChannelId": { "type": "string", "description": "Selected YouTube channel ID." },
+        "youtubeChannelTitle": { "type": "string", "description": "Selected YouTube channel display name." },
+        "youtubeChannelHandle": { "type": "string", "description": "Selected YouTube channel handle." },
+        "youtubeChannelAvatarUrl": { "type": "string", "description": "Selected YouTube channel thumbnail URL." },
+        "youtubeSubscribers": { "type": "string", "description": "Formatted subscriber count string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp." }
+      },
+      "required": ["userId", "displayName", "youtubeConnected", "createdAt", "updatedAt"]
+    },
+    "GeneratedVideo": {
+      "title": "Generated Video Record",
+      "description": "Metadata for an AI-generated video project, thumbnail prompt, SEO metadata, and upload record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "prompt": { "type": "string", "description": "Original Hindi or English prompt." },
+        "language": { "type": "string", "enum": ["hi", "en", "auto"] },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "quality": { "type": "string", "enum": ["720p", "1080p"] },
+        "durationSeconds": { "type": "integer", "description": "Video duration in seconds." },
+        "providerName": { "type": "string", "description": "AI generation pipeline identifier." },
+        "scriptSummary": { "type": "string", "description": "AI generated storyboard/narration summary." },
+        "sceneCount": { "type": "integer", "description": "Number of synthesized scenes." },
+        "localFilePath": { "type": "string", "description": "Device-local MP4 output path." },
+        "fileSizeBytes": { "type": "integer", "description": "Size of the rendered MP4 file in bytes." },
+        "status": { "type": "string", "enum": ["READY", "SELECTED", "UPLOADED"] },
+        "thumbnailPrompt": { "type": "string", "description": "AI generated thumbnail prompt." },
+        "localThumbnailPath": { "type": "string", "description": "Device-local thumbnail JPEG path." },
+        "youtubeTitle": { "type": "string", "description": "Selected/edited YouTube title." },
+        "youtubeDescription": { "type": "string", "description": "Selected/edited YouTube SEO description." },
+        "hashtags": { "type": "array", "description": "YouTube hashtags list." },
+        "keywords": { "type": "array", "description": "SEO keywords list." },
+        "tags": { "type": "array", "description": "YouTube video tags list." },
+        "privacyStatus": { "type": "string", "enum": ["unlisted", "private", "public"] },
+        "youtubeVideoId": { "type": "string", "description": "Uploaded YouTube video ID." },
+        "youtubeUrl": { "type": "string", "description": "Uploaded YouTube watch URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp." }
+      },
+      "required": ["userId", "prompt", "language", "aspectRatio", "quality", "durationSeconds", "providerName", "sceneCount", "localFilePath", "fileSizeBytes", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and linked YouTube channel metadata."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/GeneratedVideo" },
+      "description": "Owner-only generated AI video records and upload states."
+    }
+  }
+}

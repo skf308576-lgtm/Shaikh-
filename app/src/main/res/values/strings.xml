@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">AI STUDIO 13 PRO</string>
+    <string name="brand_tagline">AI Video &amp; YouTube Automation</string>
+    <string name="connected_to_youtube">CONNECTED TO YOUTUBE ✓</string>
+    <string name="video_uploaded_success">VIDEO UPLOADED SUCCESSFULLY ✓</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="connect_youtube">Connect YouTube</string>
+    <string name="continue_btn">Continue</string>
+    <string name="generate_video">Generate Video</string>
+    <string name="retry">Retry</string>
+    <string name="select_video">Select Video</string>
+    <string name="delete_video">Delete</string>
+    <string name="generate_thumbnail">Generate Thumbnail</string>
+    <string name="retry_thumbnail">Retry Thumbnail</string>
+    <string name="select_thumbnail">Select Thumbnail</string>
+    <string name="generate_details">Generate Details</string>
+    <string name="retry_details">Retry Details</string>
+    <string name="select_details">Select Details</string>
+    <string name="back_to_edit">Back to Edit</string>
+    <string name="approve_final_preview">Approve Final Preview</string>
+    <string name="upload_to_youtube">Upload to YouTube</string>
+    <string name="watch_on_youtube">Watch on YouTube</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="cd_app_logo">AI Studio 13 Pro logo</string>
+    <string name="cd_studio_hero">AI Studio 13 Pro cinema workspace</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_play_video">Play video preview</string>
+    <string name="cd_pause_video">Pause video preview</string>
+    <string name="cd_channel_avatar">YouTube channel avatar</string>
+    <string name="cd_thumbnail_preview">Generated thumbnail preview</string>
+    <string name="cd_step_complete">Step completed</string>
+    <string name="cd_step_locked">Step locked</string>
+    <string name="cd_delete_video">Delete generated video</string>
+</resources>
